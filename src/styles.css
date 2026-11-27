@@ -1,0 +1,282 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * OGTIP design system — corporate-industrial.
+ * Navy + royal blue + brushed steel, thin green accent lines, safety-orange for CTAs only.
+ */
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", "Inter", ui-sans-serif, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Brand */
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-royal: var(--royal);
+  --color-royal-bright: var(--royal-bright);
+  --color-electric: var(--electric);
+  --color-steel: var(--steel);
+  --color-steel-dark: var(--steel-dark);
+  --color-eco: var(--eco);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-on-dark-muted: var(--on-dark-muted);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-wa-pulse: wa-pulse 2.2s ease-out infinite;
+  --animate-float-slow: float-slow 9s ease-in-out infinite;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Brand palette (#071A3A, #0B2A66, #0B3D91, #1450C8, #1E7BFF, #C9CED6, #2E9E4F, #FF8A00) */
+  --navy-deep: oklch(0.205 0.068 262);
+  --navy: oklch(0.3 0.115 263);
+  --navy-foreground: oklch(0.985 0.004 250);
+  --royal: oklch(0.375 0.16 263);
+  --royal-bright: oklch(0.47 0.2 264);
+  --electric: oklch(0.6 0.21 258);
+  --steel: oklch(0.85 0.012 260);
+  --steel-dark: oklch(0.62 0.018 260);
+  --eco: oklch(0.61 0.15 148);
+  --cta: oklch(0.74 0.18 58);
+  --cta-foreground: oklch(0.2 0.05 50);
+  --whatsapp: oklch(0.72 0.19 149);
+  --whatsapp-foreground: oklch(0.99 0 0);
+  --on-dark-muted: oklch(0.82 0.03 255);
+
+  --background: oklch(0.985 0.004 250);
+  --foreground: oklch(0.205 0.068 262);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.205 0.068 262);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.205 0.068 262);
+  --primary: oklch(0.375 0.16 263);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.01 255);
+  --secondary-foreground: oklch(0.3 0.115 263);
+  --muted: oklch(0.955 0.008 255);
+  --muted-foreground: oklch(0.46 0.04 260);
+  --accent: oklch(0.93 0.035 258);
+  --accent-foreground: oklch(0.3 0.115 263);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.014 255);
+  --input: oklch(0.88 0.016 255);
+  --ring: oklch(0.6 0.21 258);
+
+  --chart-1: oklch(0.6 0.21 258);
+  --chart-2: oklch(0.61 0.15 148);
+  --chart-3: oklch(0.74 0.18 58);
+  --chart-4: oklch(0.375 0.16 263);
+  --chart-5: oklch(0.85 0.012 260);
+  --sidebar: oklch(0.985 0.004 250);
+  --sidebar-foreground: oklch(0.205 0.068 262);
+  --sidebar-primary: oklch(0.375 0.16 263);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.95 0.01 255);
+  --sidebar-accent-foreground: oklch(0.3 0.115 263);
+  --sidebar-border: oklch(0.9 0.014 255);
+  --sidebar-ring: oklch(0.6 0.21 258);
+
+  /* Gradients */
+  --gradient-navy: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--royal) 100%);
+  --gradient-royal: linear-gradient(120deg, var(--royal) 0%, var(--royal-bright) 60%, var(--electric) 100%);
+  --gradient-steel: linear-gradient(135deg, oklch(0.97 0.004 255) 0%, var(--steel) 45%, oklch(0.93 0.006 255) 60%, var(--steel-dark) 100%);
+  --gradient-hero-overlay: linear-gradient(100deg, color-mix(in oklab, var(--navy-deep) 94%, transparent) 0%, color-mix(in oklab, var(--navy) 78%, transparent) 45%, color-mix(in oklab, var(--navy) 25%, transparent) 100%);
+  --gradient-line: linear-gradient(90deg, var(--eco) 0%, var(--electric) 45%, var(--royal) 100%);
+  --gradient-cta: linear-gradient(135deg, var(--cta) 0%, oklch(0.68 0.19 45) 100%);
+  --gradient-soft: linear-gradient(180deg, oklch(1 0 0) 0%, oklch(0.965 0.012 255) 100%);
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px color-mix(in oklab, var(--navy-deep) 6%, transparent), 0 12px 32px -12px color-mix(in oklab, var(--navy-deep) 18%, transparent);
+  --shadow-lift: 0 2px 4px color-mix(in oklab, var(--navy-deep) 8%, transparent), 0 28px 50px -18px color-mix(in oklab, var(--royal) 38%, transparent);
+  --shadow-cta: 0 10px 28px -10px color-mix(in oklab, var(--cta) 70%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+  }
+  [lang="ur"], .font-urdu {
+    font-family: var(--font-urdu);
+    line-height: 2;
+    letter-spacing: 0;
+  }
+  [lang="ur"] h1, [lang="ur"] h2, [lang="ur"] h3, [lang="ur"] h4 {
+    font-family: var(--font-urdu);
+    letter-spacing: 0;
+    line-height: 1.9;
+  }
+  :focus-visible {
+    outline: 2px solid var(--electric);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@utility bg-gradient-navy { background-image: var(--gradient-navy); }
+@utility bg-gradient-royal { background-image: var(--gradient-royal); }
+@utility bg-gradient-steel { background-image: var(--gradient-steel); }
+@utility bg-gradient-hero { background-image: var(--gradient-hero-overlay); }
+@utility bg-gradient-line { background-image: var(--gradient-line); }
+@utility bg-gradient-cta { background-image: var(--gradient-cta); }
+@utility bg-gradient-soft { background-image: var(--gradient-soft); }
+@utility shadow-card { box-shadow: var(--shadow-card); }
+@utility shadow-lift { box-shadow: var(--shadow-lift); }
+@utility shadow-cta { box-shadow: var(--shadow-cta); }
+
+/* Brushed-steel text, used for accent words on dark backgrounds */
+@utility text-steel-gradient {
+  background-image: linear-gradient(180deg, oklch(0.99 0 0) 0%, var(--steel) 60%, var(--steel-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility text-royal-gradient {
+  background-image: var(--gradient-royal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Section eyebrow with the thin green→blue accent line */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--royal-bright);
+  &::before {
+    content: "";
+    width: 2.25rem;
+    height: 3px;
+    border-radius: 9999px;
+    background-image: var(--gradient-line);
+  }
+}
+@utility eyebrow-on-dark {
+  color: var(--steel);
+}
+
+/* Faint gear watermark for section backgrounds */
+@utility gear-watermark {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%230B3D91' fill-opacity='0.045' d='M44 4h12l2 11a36 36 0 0 1 9 4l10-6 8 8-6 10a36 36 0 0 1 4 9l11 2v12l-11 2a36 36 0 0 1-4 9l6 10-8 8-10-6a36 36 0 0 1-9 4l-2 11H44l-2-11a36 36 0 0 1-9-4l-10 6-8-8 6-10a36 36 0 0 1-4-9L6 56V44l11-2a36 36 0 0 1 4-9l-6-10 8-8 10 6a36 36 0 0 1 9-4zM50 32a18 18 0 1 0 0 36 18 18 0 0 0 0-36z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 520px 520px;
+    background-position: right -140px top -120px;
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes wa-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--whatsapp) 60%, transparent); }
+  70% { box-shadow: 0 0 0 18px color-mix(in oklab, var(--whatsapp) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--whatsapp) 0%, transparent); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
+
+/* Scroll reveal: hidden only when scripting is available */
+@media (scripting: enabled) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Keep brand wordmarks and labels consistently spaced. */
+[class*="tracking-"] { letter-spacing: 0; }
