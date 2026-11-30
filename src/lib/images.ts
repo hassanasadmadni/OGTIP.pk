@@ -1,4 +1,10 @@
 import chairman from "@/assets/images/chairman.jpg";
+import chiefPatron from "@/assets/images/chiefpatron.png";
+import patron from "@/assets/images/patron.png";
+import principal from "@/assets/images/principal.png";
+import executiveDirector from "@/assets/images/executivedirector.png";
+import director from "@/assets/images/director.png";
+import director2 from "@/assets/images/director2.png";
 import engineers from "@/assets/images/engineers.jpg";
 import facClassroom from "@/assets/images/fac_classroom.jpg";
 import facFire from "@/assets/images/fac_fire.jpg";
@@ -20,6 +26,12 @@ export const IMG = {
   logo,
   mark,
   chairman,
+  chiefPatron,
+  patron,
+  principal,
+  executiveDirector,
+  director,
+  director2,
   engineers,
   facClassroom,
   facFire,
