@@ -21,8 +21,8 @@ export function EnquiryForm({ interest }: { interest?: Interest }) {
     try {
       const result = await send({ data: parsed.data });
       if (result.success) { setSuccess(true); form.reset(); }
-      else setError("Your enquiry could not be saved. Please try again or contact us on WhatsApp.");
-    } catch { setError("Your enquiry could not be saved. Please try again or contact us on WhatsApp."); }
+      else setError("Your enquiry could not be sent. Please try again or contact us on WhatsApp.");
+    } catch { setError("Your enquiry could not be sent. Please try again or contact us on WhatsApp."); }
     finally { setPending(false); }
   }
   if (success) return <div role="status" className="border-l-4 border-eco bg-muted p-8"><CheckCircle2 className="mb-4 size-10 text-eco" /><h3 className="text-2xl font-bold">Thank you for your enquiry.</h3><p className="mt-3 text-muted-foreground">Your details have been received. Our team will contact you to discuss your training or consultancy needs.</p><Button variant="outline" className="mt-6" onClick={() => setSuccess(false)}>Send another enquiry</Button></div>;
