@@ -7,9 +7,9 @@ export const SITE = {
   name: "Oil & Gas Training Institute of Pakistan",
   shortName: "OGTIP",
   legalName: "OGTIP (Pvt) Ltd.",
-  website: "www.ogtip.com.pk",
-  websiteUrl: "https://www.ogtip.com.pk",
-  email: "info@ogtip.com.pk",
+  website: "www.ogtip.org",
+  websiteUrl: "https://www.ogtip.org",
+  email: "info@ogtip.org",
   taglines: {
     primary: "Training | Consultancy | Engineering Solutions",
     safer: "A Safer Tomorrow",
