@@ -63,9 +63,13 @@ export const CHAIRMAN = {
   ],
 };
 
-export const LEADERS: { name: string; role: string; image: string | null }[] = [
-  { name: "Sheikh Imtiaz Hussain", role: "Patron", image: null }, // TODO: add photo URL
-  { name: "S. M. Asghar", role: "Executive Director", image: null }, // TODO: add photo URL
+export const LEADERS: { name: string; role: string; image: string | null; quote: string; credentials?: string }[] = [
+  { name: "Malik Khuda Baksh", role: "Chief Patron", image: IMG.chiefPatron, quote: "Supporting excellence in training to build a safer and more prosperous Pakistan." },
+  { name: "Shaikh Imtiaz Hussain", role: "Patron", image: IMG.patron, quote: "Supporting excellence in training to build a safer and more prosperous Pakistan." },
+  { name: "Syed Waseem Ahmed", role: "Principal", image: IMG.principal, quote: "Developing skills, promoting safety and creating opportunities for a brighter energy future." },
+  { name: "S.M. Asghar", role: "Executive Director", image: IMG.executiveDirector, quote: "Developing skills, promoting safety and creating opportunities for a brighter energy future." },
+  { name: "Akram Khan Kohati", role: "Director", image: IMG.director, quote: "Investing in people today for a stronger, safer and more prosperous Pakistan tomorrow.", credentials: "CEO Saif & Associates. Convener Central SC “Youth and Development” & “Social Media” FPCCI; Member “Diplomatic Affairs” Committee FPCCI, Pakistan." },
+  { name: "Adnan Khan", role: "Director", image: IMG.director2, quote: "Committed to building skills, enhancing safety and contributing to a stronger energy sector for a prosperous Pakistan." },
 ];
 
 /* ---------- Stats ----------
