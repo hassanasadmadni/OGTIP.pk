@@ -11,9 +11,6 @@ export function TopBar() {
           <a href={`tel:${PHONES.mobile1.tel}`} className="flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-navy-foreground">
             <Phone className="size-3.5" /> {PHONES.mobile1.display}
           </a>
-          <a href={`tel:${PHONES.mobile2.tel}`} className="hidden items-center gap-1.5 whitespace-nowrap transition-colors hover:text-navy-foreground sm:flex">
-            <Phone className="size-3.5" /> {PHONES.mobile2.display}
-          </a>
           <a href={`mailto:${SITE.email}`} className="hidden items-center gap-1.5 whitespace-nowrap transition-colors hover:text-navy-foreground md:flex">
             <Mail className="size-3.5" /> {SITE.email}
           </a>
