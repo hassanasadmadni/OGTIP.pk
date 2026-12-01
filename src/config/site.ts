@@ -24,7 +24,6 @@ export type Phone = { label: string; display: string; tel: string };
 
 export const PHONES = {
   mobile1: { label: "Mobile / WhatsApp", display: "0300-2666363", tel: "+923002666363" },
-  mobile2: { label: "Mobile / WhatsApp", display: "0333-2283990", tel: "+923332283990" },
   dha: { label: "Training Office", display: "021-38924718", tel: "+922138924718" },
   corporate: { label: "Corporate Office", display: "021-34166174", tel: "+922134166174" },
 } satisfies Record<string, Phone>;
