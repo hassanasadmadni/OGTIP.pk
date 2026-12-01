@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
     scripts: [{ type: "application/ld+json", children: JSON.stringify({
       "@context": "https://schema.org", "@type": ["EducationalOrganization", "LocalBusiness"],
       name: SITE.name, legalName: SITE.legalName, url: SITE.websiteUrl, logo: IMG.logo,
-      email: SITE.email, telephone: [PHONES.mobile1.tel, PHONES.mobile2.tel, PHONES.dha.tel, PHONES.corporate.tel],
+      email: SITE.email, telephone: [PHONES.mobile1.tel, PHONES.dha.tel, PHONES.corporate.tel],
       address: OFFICES.map(o => ({ "@type": "PostalAddress", streetAddress: o.lines.join(" "), addressLocality: "Karachi", addressCountry: "PK" })),
       openingHours: "Mo-Sa 09:00-17:00",
     }) }],
