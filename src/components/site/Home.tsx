@@ -9,6 +9,10 @@ import { useLang } from "@/lib/i18n";
 import { WhatsAppIcon } from "./SocialIcon";
 import { Icon } from "./icons";
 import { Band, ContactBand, ConsultancySection, CourseSelector, Credentials, FacilitiesGrid, LeadershipBlock, ProgramGrid, RetailBlock, SectionTitle, TestimonialsFAQ, WorkforceCTA, YouTubeBlock } from "./Sections";
+// Hero background video: picked up automatically from anywhere under src/assets (oilrefinery.mp4).
+// If the file is missing, the page simply keeps showing the refinery photo.
+const heroVideos = import.meta.glob("/src/assets/**/oilrefinery.mp4", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+const HERO_VIDEO = Object.values(heroVideos)[0];
 function Count({value,suffix}:{value:number;suffix:string}) {
  const ref=useRef<HTMLSpanElement>(null); const [number,setNumber]=useState(0);
  useEffect(()=>{let raf=0; const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();const start=performance.now();const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;const tick=(now:number)=>{const progress=reduced?1:Math.min((now-start)/1200,1);setNumber(Math.round(value*(1-Math.pow(1-progress,3))));if(progress<1)raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);});if(ref.current)observer.observe(ref.current);return()=>{observer.disconnect();cancelAnimationFrame(raf);};},[value]);
@@ -19,6 +23,7 @@ export function Home() {
  return <main>
   <section className="relative isolate overflow-hidden bg-navy-deep text-navy-foreground" lang={lang} dir={dir}>
    <img src={IMG.heroRefinery} alt="Refinery illuminated at sunset" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+   {HERO_VIDEO && <video src={HERO_VIDEO} poster={IMG.heroRefinery} autoPlay muted loop playsInline preload="auto" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover object-center motion-reduce:hidden" />}
    <div className="absolute inset-0 -z-10 bg-gradient-hero" />
    <div className="mx-auto max-w-7xl px-5 pb-14 pt-12 md:px-8 md:pb-32 md:pt-28">
     <p className="eyebrow eyebrow-on-dark text-[0.65rem] sm:text-xs">{t.heroEyebrow}</p>
@@ -38,7 +43,7 @@ export function Home() {
   <Band><SectionTitle tag="Learn by doing" title="Our Facilities" text="Spaces that connect classroom knowledge with real-world practice." /><FacilitiesGrid /></Band>
   <Band muted><SectionTitle tag="The people behind OGTIP" title="Leadership with a practical vision." /><LeadershipBlock /></Band>
   <section className="relative isolate overflow-hidden bg-navy-deep py-24 text-center text-navy-foreground"><img src={IMG.heroRefinery} alt="" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover" /><div className="absolute inset-0 -z-10 bg-navy-deep/90" /><div className="mx-auto max-w-4xl px-5"><p className="eyebrow eyebrow-on-dark">Our Commitment</p><h2 className="mt-5 text-2xl font-medium leading-relaxed md:text-4xl">We are dedicated to delivering high quality education, promoting safety culture and developing competent professionals who contribute to the growth and sustainability of Pakistan's Energy Sector.</h2></div></section>
-  <section className="border-b bg-card"><div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-5 py-10 md:grid-cols-4 md:px-8">{STATS.map(s=><div key={s.label} className="text-center"><p className="font-display text-5xl font-semibold tabular-nums text-navy"><Count value={s.value} suffix={s.suffix}/></p><p className="mt-3 text-sm font-medium text-muted-foreground">{s.label}</p></div>)}</div></section>
+  <section className="border-b bg-card"><div className="mx-auto grid max-w-7xl grid-cols-2 px-5 md:grid-cols-4 md:px-8">{STATS.map(s=><div key={s.label} className="px-3 py-8 text-center max-md:[&:nth-child(odd)]:border-r max-md:[&:nth-child(-n+2)]:border-b md:border-r md:py-12 md:last:border-r-0"><p className="font-display text-4xl font-semibold tabular-nums text-navy whitespace-nowrap md:text-5xl"><Count value={s.value} suffix={s.suffix}/></p><p className="mt-2 text-xs font-medium text-muted-foreground md:mt-3 md:text-sm">{s.label}</p></div>)}</div></section>
   <div className="mx-auto max-w-7xl px-5 md:px-8"><Credentials /></div>
   <TestimonialsFAQ /><WorkforceCTA /><YouTubeBlock /><ContactBand />
  </main>;
